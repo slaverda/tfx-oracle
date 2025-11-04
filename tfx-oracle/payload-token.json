@@ -1,0 +1,19 @@
+{
+  "payload": [
+    {
+      "module": "application",
+      "action": "get_application_info",
+      "parameters": {
+        "email": "slavi.miroslavov.mihaylov@gmail.com",
+        "token": "P5EqvFnK0F1eJfALixnp5ckqVUpumkDv7oSkQWHN"
+      }
+    },
+    {
+      "module": "profile",
+      "action": "get_user",
+      "parameters": {
+        "token": "P5EqvFnK0F1eJfALixnp5ckqVUpumkDv7oSkQWHN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tfx.oracle.ui.controller.PeopleDashboardController" styleClass="dashboard-container">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Label styleClass="dashboard-title" text="People Management Dashboard" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshClick" styleClass="action-button" text="Refresh All" />
+         </children>
+         <VBox.margin>
+            <Insets bottom="20.0" />
+         </VBox.margin>
+      </HBox>
+      
+      <!-- Summary Statistics -->
+      <HBox spacing="20.0">
+         <children>
+            <VBox styleClass="metric-card" spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="metric-label" text="Total Developers" />
+                  <Label fx:id="totalDevelopersLabel" styleClass="metric-value" text="0" />
+               </children>
+            </VBox>
+            <VBox styleClass="metric-card" spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="metric-label" text="Average Score" />
+                  <Label fx:id="avgScoreLabel" styleClass="metric-value" text="0.0" />
+               </children>
+            </VBox>
+            <VBox styleClass="metric-card" spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="metric-label" text="Top Performer" />
+                  <Label fx:id="topPerformerLabel" styleClass="metric-value" text="N/A" />
+               </children>
+            </VBox>
+         </children>
+         <VBox.margin>
+            <Insets bottom="20.0" />
+         </VBox.margin>
+      </HBox>
+      
+      <!-- Filters -->
+      <HBox spacing="15.0" alignment="CENTER_LEFT">
+         <children>
+            <Label text="Filters:" />
+            <TextField fx:id="unifiedSearchField" prefWidth="200.0" promptText="Search by Name or Email" />
+            <ComboBox fx:id="roleFilter" prefWidth="120.0" promptText="All Roles" />
+            <ComboBox fx:id="categoryFilter" prefWidth="130.0" promptText="All Categories" />
+            <ComboBox fx:id="teamFilter" prefWidth="140.0" promptText="All Teams" />
+         </children>
+         <VBox.margin>
+            <Insets bottom="15.0" />
+         </VBox.margin>
+      </HBox>
+      
+      <!-- Main Content Area -->
+      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Developers Table -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="dashboard-subtitle" text="Developers Reporting To Me" />
+                  <TableView fx:id="developersTable" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="nameColumn" minWidth="120.0" prefWidth="160.0" text="Name" />
+                        <TableColumn fx:id="roleColumn" minWidth="100.0" prefWidth="140.0" text="Role" />
+                        <TableColumn fx:id="teamColumn" minWidth="100.0" prefWidth="140.0" text="Team" />
+                        <TableColumn fx:id="categoryColumn" minWidth="80.0" prefWidth="120.0" text="Category" />
+                        <TableColumn fx:id="statusColumn" minWidth="100.0" prefWidth="160.0" text="Status" />
+                        <TableColumn fx:id="actionsColumn" minWidth="120.0" prefWidth="150.0" text="Actions" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            
+            <!-- Right Panel -->
+            <VBox spacing="15.0" minWidth="300.0" prefWidth="350.0" maxWidth="500.0">
+               <children>
+                  <!-- Developer Details -->
+                  <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="dashboard-subtitle" text="Developer Details" />
+                        <TextArea fx:id="developerDetailsArea" editable="false" minHeight="200.0" VBox.vgrow="ALWAYS" wrapText="true" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Team Details -->
+                  <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="dashboard-subtitle" text="Team Details" />
+                        <TextArea fx:id="teamDetailsArea" editable="false" minHeight="200.0" VBox.vgrow="ALWAYS" wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

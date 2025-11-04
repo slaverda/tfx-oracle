@@ -1,0 +1,10 @@
+HTTP/1.1 200 
+Server: nginx/1.20.1
+Date: Thu, 23 Oct 2025 16:14:58 GMT
+Content-Length: 0
+Connection: keep-alive
+Access-Control-Allow-Origin: https://evil.example
+Access-Control-Allow-Credentials: true
+Vary: Origin
+Access-Control-Allow-Methods: HEAD, POST, GET, OPTIONS
+

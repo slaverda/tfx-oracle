@@ -1,0 +1,524 @@
+/* Executive Report Styles - Brand colors and component styling */
+
+/* Base colors */
+:root {
+    -brand-green: #5aa832;
+    -amber: #f4b400;
+    -red: #d93025;
+    -muted: #e9eef3;
+    -border-color: #dfe5ea;
+    -zebra-even: #fbfcfe;
+    -text-primary: #202124;
+    -text-secondary: #5f6368;
+    
+    /* Status colors */
+    -status-done: #34a853;
+    -status-in-progress: #f9ab00;
+    -status-todo: #9aa0a6;
+    -status-unknown: #9aa0a6;
+    
+    /* Row colors */
+    -row-even: #ffffff;
+    -row-odd: #f8f9fa;
+    -epic-header: #5aa832;
+    -subsection-header: #e8f0fe;
+}
+
+/* Main container */
+.executive-report-root {
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 16;
+    -fx-spacing: 16;
+}
+
+/* Toolbar styling */
+.report-toolbar {
+    -fx-background-color: white;
+    -fx-padding: 12 16;
+    -fx-spacing: 12;
+    -fx-border-color: -border-color;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.toolbar-left {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.toolbar-right {
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+}
+
+/* Executive Summary Panel */
+/* Table Styles */
+.report-table {
+    -fx-background-color: white;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+
+/* Table Header */
+.report-table .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: -border-color;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 12;
+}
+
+.report-table .column-header .label {
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Row Styles */
+.report-table .table-row-cell {
+    -fx-background-color: -row-odd;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 12;
+}
+
+.report-table .table-row-cell:odd {
+    -fx-background-color: -row-even;
+}
+
+/* Epic Header Row */
+.epic-header {
+    -fx-background-color: -epic-header;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.epic-header .text {
+    -fx-fill: white;
+}
+
+/* Subsection Header Row */
+.subsection-header {
+    -fx-background-color: -subsection-header;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+/* Status Badges */
+.status-done {
+    -fx-background-color: -status-done;
+    -fx-text-fill: white;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-in-progress {
+    -fx-background-color: -status-in-progress;
+    -fx-text-fill: #202124;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-todo {
+    -fx-background-color: -status-todo;
+    -fx-text-fill: white;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-unknown {
+    -fx-background-color: -status-unknown;
+    -fx-text-fill: white;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Jira Link Styling */
+.jira-link {
+    -fx-text-fill: #1a73e8;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.jira-link:hover {
+    -fx-text-fill: #1557b0;
+}
+
+/* Hierarchical Table Row Types */
+.table-row-cell.epic-row {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+
+.table-row-cell.epic-row .label { 
+    -fx-text-fill: white; 
+}
+
+.table-row-cell.subsection-row {
+    -fx-background-color: #E8F5E9;
+    -fx-font-weight: 700;
+}
+
+.table-row-cell.child-row {
+    -fx-background-color: white;
+}
+
+/* Epic and Subsection Titles */
+.epic-title { 
+    -fx-font-size: 14px; 
+    -fx-font-weight: 700; 
+}
+
+.subsection-title { 
+    -fx-text-fill: #2E7D32; 
+    -fx-font-weight: 700; 
+}
+
+/* Status Badges */
+.badge {
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 999px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.badge-done { 
+    -fx-background-color: #2E7D32; 
+    -fx-text-fill: white; 
+}
+
+.badge-progress { 
+    -fx-background-color: #FFBF00; 
+    -fx-text-fill: black; 
+}
+
+.badge-todo { 
+    -fx-background-color: #9E9E9E; 
+    -fx-text-fill: white; 
+}
+
+/* Executive Summary */
+.executive-summary {
+    -fx-background-color: white;
+    -fx-padding: 16;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.executive-summary .title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.executive-summary .content {
+    -fx-font-family: "Monaco", "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 12;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+/* Section Cards */
+.section-card {
+    -fx-background-color: white;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);
+}
+
+.section-header {
+    -fx-background-color: -brand-green;
+    -fx-padding: 12 16;
+    -fx-background-radius: 12 12 0 0;
+    -fx-alignment: center-left;
+}
+
+.section-header .title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.section-header .logo {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-background-radius: 50%;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+}
+
+/* Table styling */
+.report-table {
+    -fx-background-color: white;
+    -fx-background-radius: 0 0 12 12;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.report-table .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-border-color: -border-color;
+    -fx-border-width: 0 0 1 0;
+}
+
+.report-table .table-row-cell {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.report-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 8 12;
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 13px;
+}
+
+/* Zebra striping */
+.report-table .table-row-cell:odd {
+    -fx-background-color: white;
+}
+
+.report-table .table-row-cell:even {
+    -fx-background-color: -zebra-even;
+}
+
+.report-table .table-row-cell:hover {
+    -fx-background-color: #e8f0fe;
+}
+
+/* Status pills */
+.status-pill {
+    -fx-padding: 2 8;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-alignment: center;
+    -fx-min-width: 60;
+}
+
+.status-green {
+    -fx-background-color: -brand-green;
+}
+
+.status-amber {
+    -fx-background-color: -amber;
+    -fx-text-fill: black;
+}
+
+.status-red {
+    -fx-background-color: -red;
+}
+
+.status-tbd,
+.status-blocked {
+    -fx-background-color: #9aa5b1;
+    -fx-text-fill: white;
+}
+
+/* Jira hyperlink */
+.jira-link {
+    -fx-text-fill: #1a73e8;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.jira-link:hover {
+    -fx-text-fill: #174ea6;
+}
+
+/* Progress bar styling */
+.progress-cell {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.progress-cell .progress-bar {
+    -fx-pref-width: 80;
+    -fx-pref-height: 8;
+}
+
+.progress-cell .progress-bar .bar {
+    -fx-background-color: -brand-green;
+    -fx-background-radius: 4;
+}
+
+.progress-cell .progress-bar .track {
+    -fx-background-color: #e8eaed;
+    -fx-background-radius: 4;
+}
+
+.progress-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: bold;
+}
+
+/* Comment cell */
+.comment-cell {
+    -fx-text-fill: -text-secondary;
+    -fx-wrap-text: true;
+}
+
+.comment-cell:editable {
+    -fx-background-color: #fff3cd;
+    -fx-border-color: #ffc107;
+    -fx-border-width: 1;
+    -fx-border-radius: 2;
+}
+
+/* Buttons */
+.report-button {
+    -fx-background-color: white;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-primary;
+    -fx-cursor: hand;
+}
+
+.report-button:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.report-button.primary {
+    -fx-background-color: -brand-green;
+    -fx-text-fill: white;
+    -fx-border-color: -brand-green;
+}
+
+.report-button.primary:hover {
+    -fx-background-color: #4a9129;
+}
+
+/* Form controls */
+.report-combo-box,
+.report-text-field,
+.report-date-picker {
+    -fx-background-color: white;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 12;
+    -fx-font-size: 13px;
+}
+
+.report-combo-box:focused,
+.report-text-field:focused,
+.report-date-picker:focused {
+    -fx-border-color: -brand-green;
+    -fx-border-width: 2;
+}
+
+/* Search field */
+.search-field {
+    -fx-prompt-text-fill: -text-secondary;
+    -fx-min-width: 200;
+}
+
+/* Responsive adjustments */
+.compact .section-header .title {
+    -fx-font-size: 16px;
+}
+
+.compact .report-table .table-cell {
+    -fx-padding: 6 8;
+    -fx-font-size: 12px;
+}
+
+/* Hierarchical Row Styles */
+.epic-header-row {
+    -fx-background-color: -brand-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8 4px;
+}
+
+.epic-header-row .table-cell {
+    -fx-background-color: -brand-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.subsection-header-row {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 4px 4px 4px 20px;
+}
+
+.subsection-header-row .table-cell {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.child-issue-row {
+    -fx-padding: 2px 4px 2px 40px;
+}
+
+.child-issue-row .table-cell {
+    -fx-padding: 2px 4px 2px 40px;
+}
+
+/* Status Category Badges */
+.badge-done {
+    -fx-background-color: #28a745;
+    -fx-background-radius: 12px;
+    -fx-text-fill: white;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.badge-progress {
+    -fx-background-color: #ffc107;
+    -fx-background-radius: 12px;
+    -fx-text-fill: #212529;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.badge-todo {
+    -fx-background-color: #6c757d;
+    -fx-background-radius: 12px;
+    -fx-text-fill: white;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}

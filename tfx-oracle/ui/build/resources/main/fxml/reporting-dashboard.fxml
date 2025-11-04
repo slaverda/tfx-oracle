@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tfx.oracle.ui.controller.ExecutiveReportingController">
+   <children>
+      <!-- Header Section -->
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Label text="Executive Reporting Dashboard">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="saveCommentsButton" onAction="#onSaveCommentsClick" text="Save Comments" />
+            <Button fx:id="exportButton" onAction="#onExportClick" text="Export PDF" />
+            <Button fx:id="refreshButton" onAction="#onGenerateReportClick" text="Generate Report" />
+         </children>
+         <VBox.margin>
+            <Insets bottom="20.0" />
+         </VBox.margin>
+      </HBox>
+      
+      <!-- Filters -->
+      <HBox spacing="15.0" alignment="CENTER_LEFT">
+         <children>
+            <Label text="Filters:" />
+            <ComboBox fx:id="dateRangeFilter" prefWidth="120.0" promptText="Date Range" />
+            <DatePicker fx:id="startDatePicker" prefWidth="150.0" promptText="Start Date" />
+            <DatePicker fx:id="endDatePicker" prefWidth="150.0" promptText="End Date" />
+            <ComboBox fx:id="teamFilter" prefWidth="140.0" promptText="All Teams" />
+            <ComboBox fx:id="reportTypeFilter" prefWidth="150.0" promptText="Report Type" />
+            <TextField fx:id="searchField" prefWidth="200.0" promptText="Search tasks..." />
+         </children>
+         <VBox.margin>
+            <Insets bottom="15.0" />
+         </VBox.margin>
+      </HBox>
+      
+      <!-- Main Content Area - Executive Report Style -->
+      <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
+         <content>
+            <VBox fx:id="reportContentArea" spacing="20.0">
+               <children>
+                  <!-- Executive Summary -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Label text="EXECUTIVE SUMMARY" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2E7D32;" />
+                        <Separator />
+                        <TextArea fx:id="executiveSummaryArea" prefHeight="120.0" wrapText="true" editable="false" 
+                                 style="-fx-background-color: #F8F9FA; -fx-border-color: #E0E0E0;" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Team Sections Container -->
+                  <VBox fx:id="teamSectionsContainer" spacing="25.0">
+                     <!-- Team sections will be dynamically added here -->
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

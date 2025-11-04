@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.tfx.oracle.ui.report.ExecutiveReportController"
+      styleClass="executive-report-root" spacing="16">
+   
+   <stylesheets>
+      <URL value="@ExecutiveReportStyles.css" />
+   </stylesheets>
+   
+   <!-- Top Toolbar -->
+   <HBox styleClass="report-toolbar">
+      <!-- Left side: Filters -->
+      <HBox styleClass="toolbar-left" HBox.hgrow="ALWAYS">
+         
+         <!-- Date Range -->
+         <Label text="From:" />
+         <DatePicker fx:id="fromDatePicker" styleClass="report-date-picker" />
+         
+         <Label text="To:" />
+         <DatePicker fx:id="toDatePicker" styleClass="report-date-picker" />
+         
+         <!-- Team Selector -->
+         <Label text="Team:" />
+         <ComboBox fx:id="teamSelector" styleClass="report-combo-box" prefWidth="120">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="All Teams" />
+                  <String fx:value="WebTrader" />
+                  <String fx:value="TT Mobile" />
+                  <String fx:value="TFBO" />
+               </FXCollections>
+            </items>
+            <value>
+               <String fx:value="All Teams" />
+            </value>
+         </ComboBox>
+         
+         <!-- Report Type -->
+         <Label text="Type:" />
+         <ComboBox fx:id="reportTypeSelector" styleClass="report-combo-box" prefWidth="120">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="All Reports" />
+                  <String fx:value="Sprint Tasks" />
+                  <String fx:value="Bugs" />
+                  <String fx:value="Features" />
+               </FXCollections>
+            </items>
+            <value>
+               <String fx:value="All Reports" />
+            </value>
+         </ComboBox>
+         
+         <!-- Search -->
+         <TextField fx:id="searchField" styleClass="report-text-field,search-field" 
+                   promptText="Search tasks..." prefWidth="200" />
+      </HBox>
+      
+      <!-- Right side: Action Buttons -->
+      <HBox styleClass="toolbar-right">
+         <Button fx:id="saveCommentsButton" text="Save Comments" styleClass="report-button" 
+                onAction="#onSaveComments" />
+         <Button fx:id="exportPdfButton" text="Export PDF" styleClass="report-button" 
+                onAction="#onExportPdf" />
+         <Button fx:id="generateReportButton" text="Generate Report" styleClass="report-button,primary" 
+                onAction="#onGenerateReport" />
+      </HBox>
+   </HBox>
+   
+   <!-- Executive Summary Panel -->
+   <VBox styleClass="executive-summary">
+      <Label text="EXECUTIVE SUMMARY" styleClass="title" />
+      <Region prefHeight="8" />
+      <TextArea fx:id="summaryContent" styleClass="content" editable="false" 
+               wrapText="true" prefRowCount="4" />
+   </VBox>
+   
+   <!-- Scrollable Content Area for Section Cards -->
+   <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+      <VBox fx:id="sectionsContainer" spacing="16">
+         <padding>
+            <Insets bottom="16" />
+         </padding>
+         
+         <!-- Section cards will be dynamically added here -->
+         
+      </VBox>
+   </ScrollPane>
+   
+</VBox>

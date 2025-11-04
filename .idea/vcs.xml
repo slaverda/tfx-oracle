@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common-charts" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/jenkins-shared-lib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/test-ci" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/tm-parent-pom" vcs="Git" />
+  </component>
+</project>
